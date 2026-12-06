@@ -1,0 +1,51 @@
+import { ArrowRight } from '../components/icons';
+import { img, Page, Spacer, WriteKris } from '../components/ui';
+import { useNav } from '../nav';
+
+export default function Home() {
+  const { push } = useNav();
+  return (
+    <Page name="home">
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', paddingTop: 8 }}>
+        <span className="wordmark">КРИС</span>
+        <span className="eyebrow">стилист</span>
+      </div>
+
+      <div style={{ marginTop: 32, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+        <div style={{ width: 168, height: 168, borderRadius: '50%', padding: 5, border: '1px solid var(--burgundy)' }}>
+          <img src={img('kris.webp')} alt="Крис, стилист" className="cover" style={{ borderRadius: '50%', objectPosition: '50% 30%' }} />
+        </div>
+        <h1 className="h1" style={{ marginTop: 32, fontSize: 38, lineHeight: 1.1 }}>
+          Найди<br />свой стиль
+        </h1>
+        <p style={{ marginTop: 14, maxWidth: 300, fontSize: 15, lineHeight: 1.5, color: 'var(--body)' }}>
+          Помогаю найти стиль, в котором тебе красиво и легко.
+        </p>
+      </div>
+
+      <Spacer min={32} />
+
+      <nav className="rows">
+        <button type="button" className="row" style={{ minHeight: 76 }} onClick={() => push('roulette')}>
+          <span className="row__main">
+            <span className="row__title">Рулетка образа</span>
+            <span className="row__sub">Новогодний выпуск</span>
+          </span>
+          <ArrowRight />
+        </button>
+        <button type="button" className="row" onClick={() => push('about')}>
+          <span className="row__main"><span className="row__title">Обо мне</span></span>
+          <ArrowRight />
+        </button>
+        <button type="button" className="row" onClick={() => push('services')}>
+          <span className="row__main"><span className="row__title">Мои услуги</span></span>
+          <ArrowRight />
+        </button>
+      </nav>
+
+      <div style={{ marginTop: 24 }}>
+        <WriteKris />
+      </div>
+    </Page>
+  );
+}
