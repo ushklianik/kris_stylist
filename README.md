@@ -13,7 +13,7 @@ npm test
 ## Деплой
 
 Каждый push в `main` собирает приложение и публикует его на GitHub Pages
-(`.github/workflows/pages.yml`, база `/kris-stylist/`):
-https://ushklianik.github.io/kris-stylist/
+(`.github/workflows/pages.yml`, база `/kris_stylist/`):
+https://ushklianik.github.io/kris_stylist/
 
 Этот URL указывается в BotFather → Bot Settings → Configure Mini App.

@@ -27,7 +27,7 @@ jobs:
       - run: npm test
       - run: npm run build
         env:
-          VITE_BASE: /kris-stylist/
+          VITE_BASE: /kris_stylist/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
