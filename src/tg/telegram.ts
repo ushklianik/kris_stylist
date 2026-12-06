@@ -49,6 +49,14 @@ export function currentUser(): TgUser | null {
   return u.username ? { id: u.id, first_name: u.first_name, username: u.username } : { id: u.id, first_name: u.first_name };
 }
 
+/** Bot admins (Kris + Vlad). Client-side only: hides UI, not a security boundary. */
+const ADMIN_USERNAMES = ['kristina_shklianik', 'vlad_shklianik'];
+
+export function isAdmin(user: TgUser | null = currentUser()): boolean {
+  const name = user?.username?.toLowerCase();
+  return !!name && ADMIN_USERNAMES.includes(name);
+}
+
 export function startParam(): string | null {
   const wa = getWebApp();
   const fromInit = wa?.initDataUnsafe.start_param;

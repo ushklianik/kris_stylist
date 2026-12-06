@@ -212,3 +212,8 @@ h1, h2, p { margin: 0; }
   font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
 }
 .btn-dark:active { background: var(--burgundy-hover); }
+
+.badge--new { background: var(--burgundy); color: #fff; vertical-align: 3px; margin-left: 8px; font-family: Manrope, sans-serif; }
+.row--soon { cursor: default; }
+.row--soon .row__title { color: var(--muted); }
+.row--soon:active { background: none; }
