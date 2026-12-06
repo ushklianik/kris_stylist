@@ -9,6 +9,10 @@ import About from './screens/About';
 import Home from './screens/Home';
 import NotInTelegram from './screens/NotInTelegram';
 import RouletteStart from './screens/RouletteStart';
+import Spin from './screens/Spin';
+import Result from './screens/Result';
+import Gift from './screens/Gift';
+import { RouletteProvider } from './roulette/useRoulette';
 import Services from './screens/Services';
 import SvcCapsule from './screens/SvcCapsule';
 import SvcOffline from './screens/SvcOffline';
@@ -23,6 +27,9 @@ const SCREENS: Partial<Record<Screen, () => ReactElement>> = {
   'svc-capsule': SvcCapsule,
   'svc-offline': SvcOffline,
   roulette: RouletteStart,
+  spin: Spin,
+  result: Result,
+  gift: Gift,
 };
 
 const DARK: Screen[] = ['roulette', 'spin', 'result', 'gift'];
@@ -42,7 +49,9 @@ export default function App() {
   if (!inTelegram) return <NotInTelegram />;
   return (
     <NavProvider>
-      <Router />
+      <RouletteProvider>
+        <Router />
+      </RouletteProvider>
     </NavProvider>
   );
 }
