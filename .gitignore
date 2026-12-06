@@ -2,8 +2,8 @@ node_modules
 dist
 .tgcloud
 dev/.data
-looks/
-services/
+/looks/
+/services/
 photo_*.jpeg
 looks-review.jpg
 about.me
