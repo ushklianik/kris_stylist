@@ -7,6 +7,7 @@ import { isAdmin } from '../tg/telegram';
 export default function Home() {
   const { push } = useNav();
   const admin = isAdmin();
+  const hat = isHatSeason();
   return (
     <Page name="home">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', paddingTop: 8 }}>
@@ -14,11 +15,11 @@ export default function Home() {
         <span className="eyebrow">стилист</span>
       </div>
 
-      <div style={{ marginTop: 32, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+      <div style={{ marginTop: hat ? 48 : 32, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
         <div style={{ position: 'relative', width: 168, height: 168, borderRadius: '50%', padding: 5, border: '1px solid var(--burgundy)' }}>
           <img src={img('kris.webp')} alt="Крис, стилист" className="cover" style={{ borderRadius: '50%', objectPosition: '50% 30%' }} />
-          {isHatSeason() && (
-            <SantaHat style={{ position: 'absolute', top: -50, right: -22, transform: 'rotate(22deg)', pointerEvents: 'none' }} />
+          {hat && (
+            <SantaHat style={{ position: 'absolute', top: -70, right: -44, transform: 'rotate(20deg)', pointerEvents: 'none' }} />
           )}
         </div>
         <h1 className="h1" style={{ marginTop: 32, fontSize: 38, lineHeight: 1.1 }}>
