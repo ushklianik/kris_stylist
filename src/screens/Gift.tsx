@@ -21,6 +21,15 @@ const WriteKrisDark = ({ style }: { style?: React.CSSProperties }) => (
   </button>
 );
 
+// One in-flight open shared by remounts (StrictMode runs effects twice): a second
+// getMe() could see the promo the first call just created and hide the foil.
+let inflight: Promise<State> | null = null;
+
+function openOnce(): Promise<State> {
+  if (!inflight) inflight = open().finally(() => (inflight = null));
+  return inflight;
+}
+
 async function open(): Promise<State> {
   const before = await getStore()
     .getMe()
@@ -44,7 +53,7 @@ export default function Gift() {
 
   const load = useCallback(() => {
     setState({ kind: 'loading' });
-    open().then((s) => alive.current && setState(s));
+    openOnce().then((s) => alive.current && setState(s));
   }, []);
 
   useEffect(() => {

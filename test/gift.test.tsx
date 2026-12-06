@@ -1,3 +1,4 @@
+import { StrictMode } from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -22,10 +23,10 @@ beforeEach(() => {
 });
 afterEach(() => __setStore(null));
 
-async function openGift(store: Store, user?: { id: number; first_name: string; username?: string }) {
+async function openGift(store: Store, user?: { id: number; first_name: string; username?: string }, strict = false) {
   installFakeTelegram({ start_param: 'roulette', ...(user ? { user } : {}) });
   __setStore(store);
-  render(<App />);
+  render(strict ? <StrictMode><App /></StrictMode> : <App />);
   const row = await screen.findByRole('button', { name: /Подарок от Крис/ });
   await waitFor(() => expect(row).toBeEnabled());
   await userEvent.click(row);
@@ -76,5 +77,22 @@ describe('gift', () => {
     expect(await screen.findByText('Акция завершилась 31 января. Напиши Крис — что-нибудь придумаем')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Написать Крис/ })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Попробовать ещё раз' })).not.toBeInTheDocument();
+  });
+
+  it('opens the gift once under StrictMode and keeps the foil', async () => {
+    let promo: Promo | null = null;
+    const store = makeStore({
+      getMe: vi.fn(async () => ({ result: { lookId: 'look-03', name: 'x' }, promo })),
+      revealDiscount: vi.fn(async () => {
+        await new Promise((r) => setTimeout(r, 5));
+        promo = PROMO;
+        return PROMO;
+      }),
+    });
+    await openGift(store, undefined, true);
+    await screen.findByText('KRIS-7F3A');
+    await new Promise((r) => setTimeout(r, 30));
+    expect(store.revealDiscount).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('foil')).toBeInTheDocument();
   });
 });
