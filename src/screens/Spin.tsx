@@ -3,7 +3,11 @@ import { Page, Spacer } from '../components/ui';
 import DiscoBall from '../roulette/DiscoBall';
 import { lookPhoto, rouletteDeps, useRoulette } from '../roulette/useRoulette';
 
-const STEPS = 10;
+const CARDS = 14;
+const TARGET = CARDS - 3; // leaves face-down cards visible on both sides at the stop
+const W = 176;
+const GAP = 16;
+const offset = (k: number) => -(k * (W + GAP) + W / 2);
 
 /** Back of a card: the look stays a secret until the reel stops. */
 const CardBack = () => (
@@ -13,30 +17,47 @@ const CardBack = () => (
 );
 
 /**
- * A reel of face-down cards that slows down; only the card it stops on
- * turns over to show the picked look.
+ * One continuous strip of face-down cards that glides and slows down
+ * (a single compositor transition, so it stays smooth), then the card
+ * under the frame turns over to show the picked look.
  */
 function Reel({ targetId }: { targetId: string | null }) {
-  const [i, setI] = useState(0);
+  const [phase, setPhase] = useState<'start' | 'moving' | 'stopped'>('start');
+  const total = Math.max(800, rouletteDeps.minSpinMs - 900);
 
   useEffect(() => {
-    setI(0);
-    const total = Math.max(800, rouletteDeps.minSpinMs - 900);
-    // Ease-out: step k happens at total * (1 - (1 - k/steps)^2).
-    const timers = Array.from({ length: STEPS }, (_, k) =>
-      setTimeout(() => setI(k + 1), total * (1 - (1 - (k + 1) / STEPS) ** 2)),
-    );
-    return () => timers.forEach(clearTimeout);
-  }, [targetId]);
+    setPhase('start');
+    let raf2 = 0;
+    // Two frames so the start position is painted before the transition begins.
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => setPhase('moving'));
+    });
+    const stop = setTimeout(() => setPhase('stopped'), total);
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+      clearTimeout(stop);
+    };
+  }, [targetId, total]);
 
-  const stopped = i >= STEPS && targetId !== null;
+  const k = phase === 'start' ? 0 : TARGET;
+  const open = phase === 'stopped' && targetId !== null;
   return (
     <div className="reel">
-      <div className="reel__card reel__side ph"><CardBack /></div>
-      <div key={i} className={'reel__card reel__main ph' + (stopped ? ' reel__main--open' : ' reel__main--moving')}>
-        {stopped ? <img src={lookPhoto(targetId)} alt="" /> : <CardBack />}
+      <div
+        className="reel__track"
+        style={{
+          transform: `translate3d(${offset(k)}px, 0, 0)`,
+          transition: phase === 'start' ? 'none' : `transform ${total}ms cubic-bezier(0.25, 0.8, 0.3, 1)`,
+        }}
+      >
+        {Array.from({ length: CARDS }, (_, i) => (
+          <div key={i} className={'reel__card ph' + (i === TARGET && open ? ' reel__card--open' : '')}>
+            {i === TARGET && open ? <img src={lookPhoto(targetId)} alt="" /> : <CardBack />}
+          </div>
+        ))}
       </div>
-      <div className="reel__card reel__side ph"><CardBack /></div>
+      <div className="reel__frame" aria-hidden="true" />
     </div>
   );
 }
