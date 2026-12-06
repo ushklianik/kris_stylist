@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Ревизия гардероба</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Prata&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#6B1426}a:hover{color:#4A0D1A}
+.cta:hover{background:#4A0D1A !important}
+.tab{cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 1300px; box-sizing: border-box; background: #F4EEE6; color: #2A0A12; font-family: Manrope, sans-serif; padding: 20px 24px 32px; display: flex; flex-direction: column">
+  <div style="display: flex; align-items: center; justify-content: space-between; min-height: 44px">
+    <a href="Services.dc.html" aria-label="Назад к услугам" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -10px; color: #2A0A12">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4"></path><path d="M10 6l-6 6 6 6"></path></svg>
+    </a>
+    <span style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #6E5A5E">Онлайн</span>
+    <span style="width: 34px"></span>
+  </div>
+
+  <div style="margin-top: 12px; height: 260px; border-radius: 4px; overflow: hidden; background: #E6DED3">
+    <img src="{{photo}}" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%">
+  </div>
+
+  <h1 style="margin: 24px 0 0; font-family: Prata, serif; font-weight: 400; font-size: 34px; line-height: 1.12; color: {{accent}}">Ревизия гардероба</h1>
+  <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: #5A4A4E">Разбираем то, что уже есть в шкафу, и собираем из этого новый стиль.</p>
+
+  <div role="group" aria-label="Тариф" style="margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 26px; background: #EADFD3">
+    <button class="tab" type="button" aria-pressed="{{stdPressed}}" onClick="{{pickStd}}" style="{{stdStyle}}">Standard</button>
+    <button class="tab" type="button" aria-pressed="{{premPressed}}" onClick="{{pickPrem}}" style="{{premStyle}}">Premium</button>
+  </div>
+
+  <ol style="margin: 20px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 1px solid #2A0A12">
+    <sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+      <li style="display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; padding: 13px 0; border-bottom: 1px solid #D8CEC2">
+        <span style="font-family: Prata, serif; font-size: 17px; color: {{accent}}">{{s.n}}</span>
+        <span style="display: flex; flex-direction: column; gap: 3px">
+          <span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+            <span style="font-size: 15px; font-weight: 600; line-height: 1.35">{{s.title}}</span>
+            <sc-if value="{{s.plus}}" hint-placeholder-val="{{ false }}">
+              <span style="padding: 2px 8px; border-radius: 10px; background: #EADFD3; color: #6B1426; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Premium</span>
+            </sc-if>
+          </span>
+          <sc-if value="{{s.hasText}}" hint-placeholder-val="{{ true }}">
+            <span style="font-size: 14px; line-height: 1.45; color: #5A4A4E">{{s.text}}</span>
+          </sc-if>
+        </span>
+      </li>
+    </sc-for>
+  </ol>
+
+  <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B1426" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+      <span style="font-size: 14px">Презентация будет готова за <b>{{days}}</b></span>
+    </div>
+    <sc-if value="{{isPrem}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B1426" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+        <span style="font-size: 14px">По желанию: подбор артикулов</span>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="flex-grow: 1; min-height: 24px"></div>
+
+  <a class="cta" href="https://t.me/" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; border-radius: 28px; background: {{accent}}; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 600">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7L21 3z"></path><path d="M10 13l4-4"></path></svg>
+    Записаться на {{tierName}}
+  </a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#6B1426","options":["#6B1426","#2A0A12","#8A2A3A"]},"tier":{"editor":"enum","options":["standard","premium"],"default":"premium"},"$preview":{"width":390,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#6B1426';
+    const tier = (this.state && this.state.tier) || this.props.tier || 'premium';
+    const isPrem = tier === 'premium';
+    const base = 'min-height: 44px; border: 0; border-radius: 22px; font-family: Manrope, sans-serif; font-size: 15px; font-weight: 600; ';
+    const on = base + 'background: ' + accent + '; color: #FFFFFF;';
+    const off = base + 'background: transparent; color: #2A0A12;';
+    const ask = { title: 'Онлайн-анкетирование', text: 'Знакомимся, определяем цели и задачи для желаемого стиля' };
+    const sort = { title: 'Сортируем вещи', text: isPrem ? 'Что оставляем, что видоизменяем, от чего избавляемся' : 'Что оставляем, от чего избавляемся, что видоизменяем' };
+    const tips = { title: 'Советы по одежде, обуви и аксессуарам', text: 'По типу фигуры и новому стилю' };
+    const shop = { title: 'Shopping-лист', text: 'Список покупок с визуализацией: что докупить для полноты образов и нового стиля' };
+    const qa = { title: 'Ответы на вопросы', text: '' };
+    const outfits = { title: 'Аутфиты в электронном виде', text: 'Даём старым вещам второй шанс и раскрываем их потенциал + готовые аутфиты из старых и новых вещей', plus: true };
+    const psy = { title: 'Определение личности в психологии стиля', text: '', plus: true };
+    const list = isPrem ? [ask, sort, outfits, tips, shop, psy, qa] : [ask, sort, tips, shop, qa];
+    const steps = list.map((s, i) => ({ n: String(i + 1), title: s.title, text: s.text, hasText: !!s.text, plus: !!s.plus }));
+    return {
+      accent,
+      isPrem,
+      steps,
+      photo: isPrem ? '/_blob/1995ce55cdd7fec14299c79fa2354f55' : '/_blob/48958d61b235a59715cd090bc617f3f5',
+      days: isPrem ? '2–3 дня' : '1–2 дня',
+      tierName: isPrem ? 'Premium' : 'Standard',
+      stdStyle: isPrem ? off : on,
+      premStyle: isPrem ? on : off,
+      stdPressed: isPrem ? 'false' : 'true',
+      premPressed: isPrem ? 'true' : 'false',
+      pickStd: () => this.setState({ tier: 'standard' }),
+      pickPrem: () => this.setState({ tier: 'premium' })
+    };
+  }
+}
+</script>
+</body>
+</html>

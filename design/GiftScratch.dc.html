@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Подарок: стёрка</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Prata&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.ph{background:repeating-linear-gradient(135deg,#6A1A2A 0 10px,#621726 10px 20px)}
+.foil{background:repeating-linear-gradient(45deg,#D9DCE0 0 5px,#B9BDC3 5px 10px)}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #5A1220; color: #F4EEE6; font-family: Manrope, sans-serif; overflow: hidden">
+  <div class="ph" style="position: absolute; left: 24px; right: 24px; top: 72px; height: 420px"></div>
+  <div style="position: absolute; inset: 0; background: rgba(30,4,10,0.7)"></div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; background: #F4EEE6; color: #2A0A12; padding: 12px 24px 28px; display: flex; flex-direction: column">
+    <div style="align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D8CEC2"></div>
+    <div style="margin-top: 18px; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #6B1426">Подарок от Крис</div>
+    <h2 style="margin: 8px 0 0; font-family: Prata, serif; font-weight: 400; font-size: 28px; line-height: 1.15">Сотри, чтобы открыть</h2>
+
+    <div style="position: relative; margin-top: 20px; height: 150px; background: #5A1220; color: #F4EEE6; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden">
+      <div style="font-family: Prata, serif; font-size: 60px; line-height: 1">−10%</div>
+      <div style="margin-top: 8px; font-size: 13px; letter-spacing: 0.06em; color: #E3C9CD">на услуги Крис · до 31 января</div>
+      <div class="foil" style="position: absolute; left: 0; top: 0; width: 110px; height: 150px; border-radius: 0 40px 60px 0"></div>
+      <div class="foil" style="position: absolute; right: 0; top: 0; width: 84px; height: 150px; border-radius: 50px 0 0 30px"></div>
+      <div class="foil" style="position: absolute; left: 96px; right: 66px; bottom: 0; height: 30px; border-radius: 30px 30px 0 0"></div>
+    </div>
+
+    <div style="margin-top: 18px; display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 14px; border-bottom: 1px solid #D8CEC2">
+      <span style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12px; color: #6E5A5E">Твой код · @masha_k</span>
+        <span style="font-size: 18px; font-weight: 600; letter-spacing: 0.14em">KRIS-7F3A</span>
+      </span>
+      <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
+        <span style="font-size: 12px; color: #6E5A5E">Действует</span>
+        <span style="font-size: 15px; font-weight: 600; color: #6B1426">до 31 января</span>
+      </span>
+    </div>
+
+    <a href="https://t.me/" style="margin-top: 20px; display: flex; align-items: center; justify-content: center; height: 56px; background: #5A1220; color: #F4EEE6; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none">Написать Крис</a>
+    <div style="margin-top: 12px; text-align: center; font-size: 12px; color: #6E5A5E">Код привязан к твоему аккаунту</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

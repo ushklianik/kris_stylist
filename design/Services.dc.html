@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Крис — мои услуги</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Prata&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#6B1426}a:hover{color:#4A0D1A}
+.cta:hover{background:#4A0D1A !important}
+.card:hover{background:#EFE7DC !important}
+</style>
+</helmet>
+<div style="width: 390px; height: 1300px; box-sizing: border-box; background: #F4EEE6; color: #2A0A12; font-family: Manrope, sans-serif; padding: 20px 24px 32px; display: flex; flex-direction: column">
+  <div style="display: flex; align-items: center; justify-content: space-between; min-height: 44px">
+    <a href="Main.dc.html" aria-label="Назад" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -10px; color: #2A0A12">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4"></path><path d="M10 6l-6 6 6 6"></path></svg>
+    </a>
+    <span style="font-family: Prata, serif; font-size: 18px; letter-spacing: 0.32em">КРИС</span>
+    <span style="width: 34px"></span>
+  </div>
+
+  <h1 style="margin: 20px 0 0; font-family: Prata, serif; font-weight: 400; font-size: 36px; line-height: 1.12; color: {{accent}}">Мои услуги</h1>
+  <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: #5A4A4E">Онлайн из любого города или вживую в Минске и Гомеле.</p>
+
+  <div style="margin-top: 32px; display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #2A0A12">
+    <h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Онлайн</h2>
+    <span style="font-size: 13px; color: #6E5A5E">готово за 1–3 дня</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column">
+    <a class="card" href="SvcRevision.dc.html" style="display: grid; grid-template-columns: 104px minmax(0, 1fr) 22px; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid #D8CEC2; text-decoration: none; color: #2A0A12">
+      <img src="/_blob/1995ce55cdd7fec14299c79fa2354f55" alt="" style="display: block; width: 104px; height: 128px; object-fit: cover; border-radius: 52px 52px 2px 2px">
+      <span style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-family: Prata, serif; font-size: 20px; line-height: 1.2">Ревизия гардероба</span>
+        <span style="font-size: 14px; line-height: 1.45; color: #5A4A4E">Разбираем твои вещи и собираем из них новый стиль</span>
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">Standard · Premium</span>
+      </span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"></path><path d="M14 6l6 6-6 6"></path></svg>
+    </a>
+
+    <a class="card" href="SvcCapsule.dc.html" style="display: grid; grid-template-columns: 104px minmax(0, 1fr) 22px; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid #D8CEC2; text-decoration: none; color: #2A0A12">
+      <img src="/_blob/f9d0c0eb98f3a9438964865f27624319" alt="" style="display: block; width: 104px; height: 128px; object-fit: cover; border-radius: 52px 52px 2px 2px">
+      <span style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-family: Prata, serif; font-size: 20px; line-height: 1.2">Капсульный гардероб</span>
+        <span style="font-size: 14px; line-height: 1.45; color: #5A4A4E">Гардероб с нуля, где все вещи сочетаются между собой</span>
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">С нуля</span>
+      </span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"></path><path d="M14 6l6 6-6 6"></path></svg>
+    </a>
+  </div>
+
+  <div style="margin-top: 40px; display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #2A0A12">
+    <h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Офлайн</h2>
+    <span style="font-size: 13px; color: #6E5A5E">Минск · Гомель</span>
+  </div>
+
+  <a class="card" href="SvcOffline.dc.html" style="display: flex; flex-direction: column; text-decoration: none; color: #2A0A12">
+    <span style="display: flex; align-items: center; gap: 16px; min-height: 72px; border-bottom: 1px solid #D8CEC2">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 3px">
+        <span style="font-family: Prata, serif; font-size: 20px">Разбор гардероба</span>
+        <span style="font-size: 14px; color: #5A4A4E">Разбираем вещи вместе, вживую</span>
+      </span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"></path><path d="M14 6l6 6-6 6"></path></svg>
+    </span>
+    <span style="display: flex; align-items: center; gap: 16px; min-height: 72px; border-bottom: 1px solid #D8CEC2">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 3px">
+        <span style="font-family: Prata, serif; font-size: 20px">Шопинг</span>
+        <span style="font-size: 14px; color: #5A4A4E">Идём по магазинам вместе</span>
+      </span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"></path><path d="M14 6l6 6-6 6"></path></svg>
+    </span>
+  </a>
+
+  <a href="SvcOffline.dc.html" style="margin-top: 20px; display: flex; flex-direction: column; gap: 8px; padding: 22px 20px; border-radius: 4px; background: {{accent}}; color: #FFFFFF; text-decoration: none">
+    <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #F0D9DE">Пакет</span>
+    <span style="font-family: Prata, serif; font-size: 22px; line-height: 1.2">Разбор + шопинг</span>
+    <span style="font-size: 14px; line-height: 1.45; color: #F4E6E9">Шопинг после разбора выходит выгоднее, чем по отдельности</span>
+  </a>
+
+  <div style="flex-grow: 1; min-height: 28px"></div>
+
+  <p style="margin: 0 0 14px; text-align: center; font-size: 14px; color: #5A4A4E">Не знаешь, что выбрать? Напиши, подскажу.</p>
+  <a class="cta" href="https://t.me/" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; border-radius: 28px; background: {{accent}}; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 600">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7L21 3z"></path><path d="M10 13l4-4"></path></svg>
+    Написать Крис
+  </a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#6B1426","options":["#6B1426","#2A0A12","#8A2A3A"]},"$preview":{"width":390,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#6B1426' };
+  }
+}
+</script>
+</body>
+</html>

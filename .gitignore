@@ -1,0 +1,11 @@
+node_modules
+dist
+.tgcloud
+dev/.data
+looks/
+services/
+photo_*.jpeg
+looks-review.jpg
+about.me
+.DS_Store
+.superpowers
