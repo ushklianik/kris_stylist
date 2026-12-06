@@ -4,7 +4,7 @@ import { useNav } from '../nav';
 import { lookById, pickLook, type Look } from './pick';
 
 /** Overridable in tests. */
-export const rouletteDeps = { rand: Math.random as () => number, minSpinMs: 2400 };
+export const rouletteDeps = { rand: Math.random as () => number, minSpinMs: 3000 };
 
 type State = 'idle' | 'loading' | 'ready' | 'spinning' | 'done';
 

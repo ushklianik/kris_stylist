@@ -1,40 +1,42 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Page, Spacer } from '../components/ui';
 import DiscoBall from '../roulette/DiscoBall';
-import { LOOKS } from '../../tgcloud/lib/looks.js';
 import { lookPhoto, rouletteDeps, useRoulette } from '../roulette/useRoulette';
 
-/** A reel of look photos that slows down and stops on the picked one. */
+const STEPS = 10;
+
+/** Back of a card: the look stays a secret until the reel stops. */
+const CardBack = () => (
+  <div className="reel__back" aria-hidden="true">
+    <span>?</span>
+  </div>
+);
+
+/**
+ * A reel of face-down cards that slows down; only the card it stops on
+ * turns over to show the picked look.
+ */
 function Reel({ targetId }: { targetId: string | null }) {
-  const order = useMemo(() => {
-    const others = LOOKS.map((l) => l.id).filter((id) => id !== targetId);
-    for (let i = others.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [others[i], others[j]] = [others[j], others[i]];
-    }
-    return targetId ? [...others.slice(0, 9), targetId] : others.slice(0, 10);
-  }, [targetId]);
   const [i, setI] = useState(0);
 
   useEffect(() => {
-    const total = Math.max(800, rouletteDeps.minSpinMs - 200);
-    const steps = order.length - 1;
+    setI(0);
+    const total = Math.max(800, rouletteDeps.minSpinMs - 900);
     // Ease-out: step k happens at total * (1 - (1 - k/steps)^2).
-    const timers = Array.from({ length: steps }, (_, k) =>
-      setTimeout(() => setI(k + 1), total * (1 - (1 - (k + 1) / steps) ** 2)),
+    const timers = Array.from({ length: STEPS }, (_, k) =>
+      setTimeout(() => setI(k + 1), total * (1 - (1 - (k + 1) / STEPS) ** 2)),
     );
     return () => timers.forEach(clearTimeout);
-  }, [order]);
+  }, [targetId]);
 
-  const at = (k: number) => order[(k + order.length) % order.length];
-  const moving = i < order.length - 1;
+  const stopped = i >= STEPS && targetId !== null;
   return (
     <div className="reel">
-      <div className="reel__card reel__side ph"><img src={lookPhoto(at(i - 1))} alt="" /></div>
-      <div className={'reel__card reel__main ph' + (moving ? ' reel__main--moving' : '')}>
-        <img src={lookPhoto(at(i))} alt="" />
+      <div className="reel__card reel__side ph"><CardBack /></div>
+      <div key={i} className={'reel__card reel__main ph' + (stopped ? ' reel__main--open' : ' reel__main--moving')}>
+        {stopped ? <img src={lookPhoto(targetId)} alt="" /> : <CardBack />}
       </div>
-      <div className="reel__card reel__side ph"><img src={lookPhoto(at(i + 1))} alt="" /></div>
+      <div className="reel__card reel__side ph"><CardBack /></div>
     </div>
   );
 }

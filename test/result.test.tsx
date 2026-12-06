@@ -62,6 +62,23 @@ describe('roulette flow', () => {
     expect(saveResult.mock.calls[1][0]).toBe(saveResult.mock.calls[0][0]);
   });
 
+  it('the reel hides look photos while spinning and shows only the picked one when it stops', async () => {
+    installFakeTelegram({ start_param: 'roulette' });
+    const store = makeStore();
+    __setStore(store);
+    rouletteDeps.minSpinMs = 1500;
+    render(<App />);
+    await userEvent.click(await screen.findByRole('button', { name: 'Крутить' }));
+    await waitFor(() => expect(currentScreen()).toBe('spin'));
+    expect(document.querySelectorAll('.reel img')).toHaveLength(0);
+    await new Promise((r) => setTimeout(r, 500));
+    expect(document.querySelectorAll('.reel img')).toHaveLength(0);
+    const picked = vi.mocked(store.saveResult).mock.calls[0][0];
+    await waitFor(() => expect(document.querySelectorAll('.reel img')).toHaveLength(1), { timeout: 1500 });
+    expect(document.querySelector('.reel img')!.getAttribute('src')).toContain(`looks/${picked}.webp`);
+    await waitFor(() => expect(currentScreen()).toBe('result'), { timeout: 1500 });
+  });
+
   it('a re-spin never repeats the saved look', async () => {
     installFakeTelegram({ start_param: 'roulette' });
     const store = makeStore({}, 'look-05');
