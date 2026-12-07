@@ -1,0 +1,26 @@
+{
+  "hits": [
+    {
+      "path_id": 11, "path": "app-open", "title": "", "event": true, "count": 12, "max": 8,
+      "stats": [
+        { "day": "2026-12-06", "hourly": [], "daily": 5 },
+        { "day": "2026-12-07", "hourly": [], "daily": 8 }
+      ]
+    },
+    {
+      "path_id": 12, "path": "write/home", "title": "", "event": true, "count": 4, "max": 4,
+      "stats": [
+        { "day": "2026-12-07", "hourly": [], "daily": 4 }
+      ]
+    },
+    {
+      "path_id": 13, "path": "spin", "title": "", "event": true, "count": 7, "max": 4,
+      "stats": [
+        { "day": "2026-12-06", "hourly": [], "daily": 3 },
+        { "day": "2026-12-07", "hourly": [], "daily": 4 }
+      ]
+    }
+  ],
+  "more": false,
+  "total": 23
+}
