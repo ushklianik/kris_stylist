@@ -260,7 +260,7 @@
   Run: `npm test && npm run build`
   Expected: всё зелёное, сборка проходит.
 
-- [ ] **Step 5: Check it by eye.** `npm run dev`, открыть `/?admin`: кружок на главной, экран «Статистика ещё не настроена». Вёрстку с числами сверить со скриншотом из теста `shows people counts from API` (playwright или временный `console.log` не нужен — достаточно прогнать dev с временным `STATS_KEY_ENC` из Task 2 Step 6 и увидеть форму пароля). Сравнить с `AdminStats.dc.html`, временные правки в `config.ts` не коммитить.
+- [ ] **Step 5: Check it by eye.** `npm run dev`, открыть `/?admin`: кружок на главной ведёт на «Статистика ещё не настроена». С временным `STATS_KEY_ENC` из Task 2 Step 6 видна форма пароля и «Неверный пароль». Сверить вёрстку с `AdminStats.dc.html`. Временные правки в `config.ts` не коммитить.
 
 - [ ] **Step 6: Commit**
   `git commit -m "feat(stats): admin stats screen behind password"`
