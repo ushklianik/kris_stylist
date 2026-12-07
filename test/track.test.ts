@@ -12,10 +12,10 @@ vi.mock('../src/analytics/config', () => ({
 import { track, trackDeps } from '../src/analytics/track';
 
 describe('track', () => {
-  let send: ReturnType<typeof vi.fn>;
+  let send: ReturnType<typeof vi.fn<(url: string) => Promise<unknown>>>;
   beforeEach(() => {
     cfg.GC_CODE = 'kris';
-    send = vi.fn().mockResolvedValue(undefined);
+    send = vi.fn<(url: string) => Promise<unknown>>().mockResolvedValue(undefined);
     trackDeps.send = send;
     trackDeps.dev = false;
   });
