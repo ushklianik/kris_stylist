@@ -7,7 +7,7 @@ export type Hit = { path: string; count: number; stats: HitDay[] };
 
 export class StatsError extends Error {
   kind: 'auth' | 'network';
-  constructor(kind: 'auth' | 'network', message = kind) {
+  constructor(kind: 'auth' | 'network', message: string = kind) {
     super(message);
     this.name = 'StatsError';
     this.kind = kind;
