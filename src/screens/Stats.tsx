@@ -27,7 +27,10 @@ type Data = { view: StatsView; daily: Record<Metric, number[]> };
 
 export default function Stats() {
   const [key, setKey] = useState<KeyState | null>(null);
-  const relock = useCallback(() => setKey({ status: 'locked' }), []);
+  const [keyRejected, setKeyRejected] = useState(false);
+  // 401/403 with a key that decrypted fine: the key itself is wrong or revoked,
+  // asking for the password again would loop.
+  const rejectKey = useCallback(() => setKeyRejected(true), []);
 
   useEffect(() => {
     let alive = true;
@@ -46,7 +49,10 @@ export default function Stats() {
 
       {key?.status === 'not-configured' && <p className="lead" style={{ marginTop: 24 }}>Статистика ещё не настроена</p>}
       {key?.status === 'locked' && <PasswordForm onUnlocked={(token) => setKey({ status: 'ready', token })} />}
-      {key?.status === 'ready' && <Dashboard token={key.token} onAuthError={relock} />}
+      {key?.status === 'ready' && keyRejected && (
+        <p className="lead" role="alert" style={{ marginTop: 24 }}>Ключ статистики не подходит</p>
+      )}
+      {key?.status === 'ready' && !keyRejected && <Dashboard token={key.token} onAuthError={rejectKey} />}
     </Page>
   );
 }
@@ -58,11 +64,12 @@ function PasswordForm({ onUnlocked }: { onUnlocked(token: string): void }) {
 
   async function submit(e: FormEvent) {
     e.preventDefault();
-    if (!pass || busy) return;
+    const typed = pass.trim(); // the encrypt script trims too
+    if (!typed || busy) return;
     setBusy(true);
     setWrong(false);
     try {
-      onUnlocked(await unlock(pass));
+      onUnlocked(await unlock(typed));
     } catch {
       // unlock only fails with WrongPasswordError
       setWrong(true);
@@ -81,7 +88,7 @@ function PasswordForm({ onUnlocked }: { onUnlocked(token: string): void }) {
         onChange={(e) => setPass(e.target.value)}
       />
       {wrong && <span className="pass-form__err" role="alert">Неверный пароль</span>}
-      <button type="submit" className="cta" disabled={busy || !pass}>Открыть</button>
+      <button type="submit" className="cta" disabled={busy || !pass.trim()}>Открыть</button>
     </form>
   );
 }

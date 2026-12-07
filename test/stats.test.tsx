@@ -121,11 +121,22 @@ describe('stats screen', () => {
     expect(screen.queryByText('Не удалось загрузить статистику')).toBeNull();
   });
 
-  it('auth error asks for password again', async () => {
+  it('rejected API key says so instead of looping to the password form', async () => {
     vi.mocked(loadKey).mockResolvedValue({ status: 'ready', token: 'tok' });
     vi.mocked(fetchHits).mockRejectedValue(new StatsError('auth'));
     await openStats();
-    expect(await screen.findByLabelText('Пароль')).toBeInTheDocument();
+    expect(await screen.findByText('Ключ статистики не подходит')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Пароль')).toBeNull();
+  });
+
+  it('trims the typed password like the encrypt script does', async () => {
+    vi.mocked(loadKey).mockResolvedValue({ status: 'locked' });
+    vi.mocked(unlock).mockResolvedValue('tok');
+    vi.mocked(fetchHits).mockResolvedValue(fx);
+    await openStats();
+    await userEvent.type(await screen.findByLabelText('Пароль'), '  верный ');
+    await userEvent.click(screen.getByRole('button', { name: 'Открыть' }));
+    expect(unlock).toHaveBeenCalledWith('верный');
   });
 
   it('latest period wins', async () => {

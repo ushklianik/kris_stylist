@@ -14,7 +14,8 @@ export class StatsError extends Error {
   }
 }
 
-export const statsApiDeps: { fetch: typeof fetch; sleep(ms: number): Promise<void> } = {
+export const statsApiDeps: { fetch: typeof fetch; sleep(ms: number): Promise<void>; timeoutMs: number } = {
+  timeoutMs: 15_000, // a hung request must not block the queue forever
   fetch: (...args) => fetch(...args),
   sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
 };
@@ -45,15 +46,16 @@ function enqueue<T>(job: () => Promise<T>): Promise<T> {
 }
 
 async function request(url: string, token: string): Promise<Response> {
-  const init: RequestInit = { headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' } };
+  const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
   for (let attempt = 0; ; attempt++) {
     let res: Response;
     try {
-      res = await enqueue(() => statsApiDeps.fetch(url, init));
+      res = await enqueue(() => statsApiDeps.fetch(url, { headers, signal: AbortSignal.timeout(statsApiDeps.timeoutMs) }));
     } catch {
       throw new StatsError('network');
     }
     if (res.status === 429 && attempt === 0) {
+      // GoatCounter does not expose this header to browsers (no Expose-Headers), so usually 1s.
       const reset = Number(res.headers.get('X-Rate-Limit-Reset'));
       await statsApiDeps.sleep((Number.isFinite(reset) && reset > 0 ? reset : 1) * 1000);
       continue;

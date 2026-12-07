@@ -82,6 +82,20 @@ describe('fetchHits', () => {
     expect(second.searchParams.get('exclude_paths')).toBe('11,12');
   });
 
+  it('hung request times out and does not block the queue', async () => {
+    statsApiDeps.timeoutMs = 20;
+    fetchMock.mockImplementationOnce(
+      (_url, init) =>
+        new Promise((_, reject) => init?.signal?.addEventListener('abort', () => reject(new DOMException('timeout', 'TimeoutError')))),
+    );
+    fetchMock.mockResolvedValue(json(fixture));
+    const err = await fetchHits('tok', range).catch((e) => e);
+    expect(err).toBeInstanceOf(StatsError);
+    expect(err.kind).toBe('network');
+    expect(await fetchHits('tok', range)).toEqual(asHits(fixture));
+    statsApiDeps.timeoutMs = 15_000;
+  });
+
   it('requests run one at a time', async () => {
     let active = 0;
     let peak = 0;
