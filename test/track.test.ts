@@ -35,7 +35,7 @@ describe('track', () => {
   });
 
   it('admins are never counted', () => {
-    installFakeTelegram({ user: { id: 1, first_name: 'Крис', username: 'kristina_shklianik' } });
+    installFakeTelegram({ user: { id: 1, first_name: 'Влад', username: 'vlad_shklianik' } });
     track('app-open');
     expect(send).not.toHaveBeenCalled();
   });

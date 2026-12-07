@@ -3,7 +3,7 @@ import type { TgUser, WebApp } from './telegram';
 
 export function installDevMock(user: TgUser = { id: 1, first_name: 'Аня', username: 'anya_test' }): void {
   const params = new URLSearchParams(window.location.search);
-  if (params.has('admin')) user = { ...user, username: 'kristina_shklianik' };
+  if (params.has('admin')) user = { ...user, username: 'vlad_shklianik' };
   const backHandlers = new Set<() => void>();
   const store = (k: string) => 'kris-dev-cloud:' + k;
   const wa: WebApp = {
