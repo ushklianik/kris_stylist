@@ -51,7 +51,8 @@ export function currentUser(): TgUser | null {
 }
 
 /** Bot admins (Kris + Vlad). Client-side only: hides UI, not a security boundary. */
-const ADMIN_USERNAMES = ['kristina_shklianik', 'vlad_shklianik'];
+// TEMP: vlad_shklianik removed so Vlad's own clicks are counted while testing GoatCounter. Put back after.
+const ADMIN_USERNAMES = ['kristina_shklianik'];
 
 export function isAdmin(user: TgUser | null = currentUser()): boolean {
   const name = user?.username?.toLowerCase();

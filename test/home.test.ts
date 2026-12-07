@@ -3,9 +3,12 @@ import { isHatSeason } from '../src/components/SantaHat';
 import { isAdmin } from '../src/tg/telegram';
 
 describe('admin check', () => {
-  it('recognises Kris and Vlad, case-insensitively', () => {
+  it('recognises Kris, case-insensitively', () => {
     expect(isAdmin({ id: 1, first_name: 'К', username: 'kristina_shklianik' })).toBe(true);
-    expect(isAdmin({ id: 2, first_name: 'В', username: 'Vlad_Shklianik' })).toBe(true);
+    expect(isAdmin({ id: 2, first_name: 'К', username: 'Kristina_Shklianik' })).toBe(true);
+  });
+  it('TEMP: Vlad is not an admin while testing the counter', () => {
+    expect(isAdmin({ id: 2, first_name: 'В', username: 'vlad_shklianik' })).toBe(false);
   });
   it('rejects everyone else and users without a username', () => {
     expect(isAdmin({ id: 3, first_name: 'А', username: 'anya' })).toBe(false);
