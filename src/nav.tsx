@@ -3,7 +3,7 @@ import { getWebApp, startParam } from './tg/telegram';
 
 export type Screen =
   | 'home' | 'about' | 'services' | 'svc-revision' | 'svc-capsule' | 'svc-offline'
-  | 'roulette' | 'spin' | 'result' | 'gift';
+  | 'roulette' | 'spin' | 'result' | 'gift' | 'stats';
 
 type Nav = { screen: Screen; push(s: Screen): void; pop(): void; replace(s: Screen): void };
 

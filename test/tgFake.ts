@@ -56,6 +56,7 @@ export function installFakeTelegram(
       click() { backHandlers.forEach((h) => h()); },
     },
     openTelegramLink: vi.fn(),
+    openLink: vi.fn(),
     shareToStory: vi.fn(),
     setHeaderColor: vi.fn(),
     setBackgroundColor: vi.fn(),

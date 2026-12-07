@@ -1,4 +1,4 @@
-import { ArrowRight } from '../components/icons';
+import { ArrowRight, Bars } from '../components/icons';
 import { img, Page, Spacer, WriteKris } from '../components/ui';
 import { isHatSeason, SantaHat } from '../components/SantaHat';
 import { useNav } from '../nav';
@@ -12,7 +12,14 @@ export default function Home() {
     <Page name="home">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', paddingTop: 8 }}>
         <span className="wordmark">КРИС</span>
-        <span className="eyebrow">стилист</span>
+        <span style={{ position: 'relative' }}>
+          <span className="eyebrow">стилист</span>
+          {admin && (
+            <button type="button" className="stat-circle" aria-label="Статистика" onClick={() => push('stats')}>
+              <Bars />
+            </button>
+          )}
+        </span>
       </div>
 
       <div style={{ marginTop: hat ? 48 : 32, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>

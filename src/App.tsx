@@ -17,6 +17,7 @@ import Services from './screens/Services';
 import SvcCapsule from './screens/SvcCapsule';
 import SvcOffline from './screens/SvcOffline';
 import SvcRevision from './screens/SvcRevision';
+import Stats from './screens/Stats';
 import { getWebApp, setChrome, setupApp } from './tg/telegram';
 
 const SCREENS: Partial<Record<Screen, () => ReactElement>> = {
@@ -30,6 +31,7 @@ const SCREENS: Partial<Record<Screen, () => ReactElement>> = {
   spin: Spin,
   result: Result,
   gift: Gift,
+  stats: Stats,
 };
 
 const DARK: Screen[] = ['roulette', 'spin', 'result', 'gift'];

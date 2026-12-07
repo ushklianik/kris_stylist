@@ -18,6 +18,7 @@ export function installDevMock(user: TgUser = { id: 1, first_name: 'Аня', use
     setBackgroundColor() {},
     setBottomBarColor() {},
     openTelegramLink(url) { console.log('[tg] openTelegramLink', url); },
+    openLink(url) { console.log('[tg] openLink', url); window.open(url, '_blank'); },
     shareToStory(url, p) { console.log('[tg] shareToStory', url, p); },
     BackButton: {
       show() { document.body.dataset.tgBack = '1'; },

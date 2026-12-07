@@ -16,6 +16,7 @@ export interface WebApp {
   setBackgroundColor?(c: string): void;
   setBottomBarColor?(c: string): void;
   openTelegramLink(url: string): void;
+  openLink?(url: string): void;
   shareToStory?(mediaUrl: string, params?: { text?: string; widget_link?: { url: string; name?: string } }): void;
   BackButton: { show(): void; hide(): void; onClick(cb: () => void): void; offClick(cb: () => void): void };
   CloudStorage?: {
@@ -97,6 +98,13 @@ export function openKrisChat(): void {
   const wa = getWebApp();
   if (wa) wa.openTelegramLink(KRIS_CHAT_URL);
   else window.open(KRIS_CHAT_URL, '_blank');
+}
+
+/** Opens an outside web page (in Telegram: the in-app/external browser). */
+export function openExternal(url: string): void {
+  const wa = getWebApp();
+  if (wa?.openLink) wa.openLink(url);
+  else window.open(url, '_blank', 'noopener');
 }
 
 export function canShareToStory(): boolean {
