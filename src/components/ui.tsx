@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { useNav } from '../nav';
 import { openKrisChat } from '../tg/telegram';
+import { track } from '../analytics/track';
+import { writeEvent } from '../analytics/screenEvent';
 import { ArrowLeft, Plane } from './icons';
 
 export function Page({ name, children, className = '' }: { name: string; children: ReactNode; className?: string }) {
@@ -25,9 +27,15 @@ export function ScreenHeader({ label, wordmark = false }: { label: string; wordm
   );
 }
 
+/** Main button; without onClick it opens the chat with Kris and counts `write/<screen>`. */
 export function Cta({ children, onClick, icon = false }: { children: ReactNode; onClick?: () => void; icon?: boolean }) {
+  const { screen } = useNav();
+  const writeKris = () => {
+    track(writeEvent(screen));
+    openKrisChat();
+  };
   return (
-    <button type="button" className="cta" onClick={onClick ?? openKrisChat}>
+    <button type="button" className="cta" onClick={onClick ?? writeKris}>
       {icon && <Plane />}
       {children}
     </button>

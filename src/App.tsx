@@ -19,6 +19,11 @@ import SvcOffline from './screens/SvcOffline';
 import SvcRevision from './screens/SvcRevision';
 import Stats from './screens/Stats';
 import { getWebApp, setChrome, setupApp } from './tg/telegram';
+import { track } from './analytics/track';
+import { screenEvent } from './analytics/screenEvent';
+
+// Once per page load, even if App mounts twice (StrictMode).
+let appOpenSent = false;
 
 const SCREENS: Partial<Record<Screen, () => ReactElement>> = {
   home: Home,
@@ -39,6 +44,10 @@ const DARK: Screen[] = ['roulette', 'spin', 'result', 'gift'];
 function Router() {
   const { screen } = useNav();
   useEffect(() => setChrome(DARK.includes(screen) ? '#5A1220' : '#F4EEE6'), [screen]);
+  useEffect(() => {
+    const e = screenEvent(screen);
+    if (e) track(e);
+  }, [screen]);
   const View = SCREENS[screen] ?? Home;
   return <View />;
 }
@@ -46,7 +55,12 @@ function Router() {
 export default function App() {
   const inTelegram = !!getWebApp();
   useEffect(() => {
-    if (inTelegram) setupApp();
+    if (!inTelegram) return;
+    setupApp();
+    if (!appOpenSent) {
+      appOpenSent = true;
+      track('app-open');
+    }
   }, [inTelegram]);
   if (!inTelegram) return <NotInTelegram />;
   return (

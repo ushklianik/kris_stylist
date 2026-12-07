@@ -4,6 +4,7 @@ import { useNav } from '../nav';
 import WhiteTree from '../roulette/WhiteTree';
 import { lookPhoto, useRoulette } from '../roulette/useRoulette';
 import { canShareToStory, currentUser, shareLookToStory } from '../tg/telegram';
+import { track } from '../analytics/track';
 import { displayName } from '../../tgcloud/lib/display.js';
 
 const GiftIcon = () => (
@@ -55,7 +56,10 @@ export default function Result() {
       <div style={{ display: 'grid', gridTemplateColumns: story ? 'repeat(2, minmax(0, 1fr))' : '1fr', gap: 10 }}>
         <button type="button" className="btn-line btn-sm" onClick={spin}>Перекрутить</button>
         {story && (
-          <button type="button" className="btn-light btn-sm" onClick={() => shareLookToStory(storyPhoto(result.lookId), storyText(result.name))}>
+          <button type="button" className="btn-light btn-sm" onClick={() => {
+              track('story-share');
+              shareLookToStory(storyPhoto(result.lookId), storyText(result.name));
+            }}>
             В сторис
           </button>
         )}

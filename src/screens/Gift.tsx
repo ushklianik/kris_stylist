@@ -6,6 +6,7 @@ import { dayMonth } from '../gift/scratch';
 import { useNav } from '../nav';
 import { lookPhoto, useRoulette } from '../roulette/useRoulette';
 import { currentUser, openKrisChat } from '../tg/telegram';
+import { track } from '../analytics/track';
 import { displayName } from '../../tgcloud/lib/display.js';
 
 type State =
@@ -15,7 +16,15 @@ type State =
   | { kind: 'error' };
 
 const WriteKrisDark = ({ style }: { style?: React.CSSProperties }) => (
-  <button type="button" className="btn-dark" style={style} onClick={openKrisChat}>
+  <button
+    type="button"
+    className="btn-dark"
+    style={style}
+    onClick={() => {
+      track('write/gift');
+      openKrisChat();
+    }}
+  >
     <Plane />
     Написать Крис
   </button>
@@ -64,7 +73,10 @@ export default function Gift() {
     };
   }, [load]);
 
-  const onRevealed = useCallback(() => setRevealed(true), []);
+  const onRevealed = useCallback(() => {
+    track('scratch-done');
+    setRevealed(true);
+  }, []);
 
   return (
     <main data-screen="gift" className="gift">

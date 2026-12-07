@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { getStore, type LookResult } from '../data';
 import { useNav } from '../nav';
+import { track } from '../analytics/track';
 import { lookById, pickLook, type Look } from './pick';
 
 /** Overridable in tests. */
@@ -73,6 +74,7 @@ export function RouletteProvider({ children }: { children: ReactNode }) {
   const spin = useCallback(() => {
     if (busy.current) return;
     busy.current = true;
+    track('spin');
     const look = pickLook(prevId.current, rouletteDeps.rand);
     prevId.current = look.id;
     setPending(look);
