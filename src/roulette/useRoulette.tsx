@@ -17,6 +17,9 @@ export interface Roulette {
   pending: Look | null;
   saved: boolean;
   error: 'save' | null;
+  /** The gift foil is scratched off; every new spin puts it back. */
+  scratched: boolean;
+  markScratched(): void;
   load(): void;
   spin(): void;
   retry(): void;
@@ -48,6 +51,8 @@ export function RouletteProvider({ children }: { children: ReactNode }) {
   const [pending, setPending] = useState<Look | null>(null);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<'save' | null>(null);
+  const [scratched, setScratched] = useState(false);
+  const markScratched = useCallback(() => setScratched(true), []);
   const prevId = useRef<string | null>(null);
   const busy = useRef(false);
 
@@ -78,6 +83,7 @@ export function RouletteProvider({ children }: { children: ReactNode }) {
     const look = pickLook(prevId.current, rouletteDeps.rand);
     prevId.current = look.id;
     setPending(look);
+    setScratched(false);
     setState('spinning');
     nav.replace('spin');
     const save = getStore()
@@ -110,8 +116,8 @@ export function RouletteProvider({ children }: { children: ReactNode }) {
   }, [result]);
 
   const value = useMemo(
-    () => ({ state, result, pending, saved, error, load, spin, retry }),
-    [state, result, pending, saved, error, load, spin, retry],
+    () => ({ state, result, pending, saved, error, scratched, markScratched, load, spin, retry }),
+    [state, result, pending, saved, error, scratched, markScratched, load, spin, retry],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

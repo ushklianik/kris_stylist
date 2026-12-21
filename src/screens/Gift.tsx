@@ -11,7 +11,7 @@ import { displayName } from '../../tgcloud/lib/display.js';
 
 type State =
   | { kind: 'loading' }
-  | { kind: 'ready'; promo: Promo; fresh: boolean }
+  | { kind: 'ready'; promo: Promo }
   | { kind: 'ended' }
   | { kind: 'error' };
 
@@ -30,8 +30,7 @@ const WriteKrisDark = ({ style }: { style?: React.CSSProperties }) => (
   </button>
 );
 
-// One in-flight open shared by remounts (StrictMode runs effects twice): a second
-// getMe() could see the promo the first call just created and hide the foil.
+// One in-flight open shared by remounts (StrictMode runs effects twice).
 let inflight: Promise<State> | null = null;
 
 function openOnce(): Promise<State> {
@@ -40,13 +39,9 @@ function openOnce(): Promise<State> {
 }
 
 async function open(): Promise<State> {
-  const before = await getStore()
-    .getMe()
-    .then((me) => me.promo)
-    .catch(() => null);
   try {
     const promo = await getStore().revealDiscount();
-    return { kind: 'ready', promo, fresh: !before };
+    return { kind: 'ready', promo };
   } catch (e) {
     return e instanceof StoreError && e.code === 'PROMO_ENDED' ? { kind: 'ended' } : { kind: 'error' };
   }
@@ -54,10 +49,9 @@ async function open(): Promise<State> {
 
 export default function Gift() {
   const { pop } = useNav();
-  const { result } = useRoulette();
+  const { result, scratched, markScratched } = useRoulette();
   const user = currentUser();
   const [state, setState] = useState<State>({ kind: 'loading' });
-  const [revealed, setRevealed] = useState(false);
   const alive = useRef(true);
 
   const load = useCallback(() => {
@@ -75,8 +69,8 @@ export default function Gift() {
 
   const onRevealed = useCallback(() => {
     track('scratch-done');
-    setRevealed(true);
-  }, []);
+    markScratched();
+  }, [markScratched]);
 
   return (
     <main data-screen="gift" className="gift">
@@ -110,8 +104,8 @@ export default function Gift() {
 
         {state.kind === 'ready' && (
           <>
-            <h2 className="sheet__title">{state.fresh && !revealed ? 'Сотри, чтобы открыть' : 'Твой подарок'}</h2>
-            <ScratchCard covered={state.fresh} onRevealed={onRevealed}>
+            <h2 className="sheet__title">{scratched ? 'Твой подарок' : 'Сотри, чтобы открыть'}</h2>
+            <ScratchCard covered={!scratched} onRevealed={onRevealed}>
               <div className="prize">
                 <div className="prize__value">{`−${state.promo.percent}%`}</div>
                 <div className="prize__note">{`на услуги Крис · до ${dayMonth(state.promo.validUntil)}`}</div>

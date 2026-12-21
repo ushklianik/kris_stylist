@@ -1,5 +1,5 @@
 import { StrictMode } from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../src/App';
@@ -56,10 +56,36 @@ describe('gift', () => {
     expect(screen.getByTestId('foil')).toBeInTheDocument();
   });
 
-  it('skips the foil when the promo already exists', async () => {
+  it('shows the foil even when the promo already exists', async () => {
     await openGift(makeStore({}, PROMO));
     await screen.findByText('KRIS-7F3A');
+    expect(screen.getByTestId('foil')).toBeInTheDocument();
+  });
+
+  it('stays scratched when reopened, and a new spin brings the foil back', async () => {
+    const wa = installFakeTelegram({ start_param: 'roulette' });
+    __setStore(makeStore({}, PROMO));
+    render(<App />);
+    const reopen = async () => {
+      const row = await screen.findByRole('button', { name: /Подарок от Крис/ });
+      await waitFor(() => expect(row).toBeEnabled());
+      await userEvent.click(row);
+      await screen.findByText('KRIS-7F3A');
+    };
+    await reopen();
+    screen.getByTestId('foil').focus();
+    await userEvent.keyboard('{Enter}');
+    expect(await screen.findByText('Твой подарок')).toBeInTheDocument();
+
+    act(() => wa.BackButton.click());
+    await reopen();
     expect(screen.queryByTestId('foil')).not.toBeInTheDocument();
+
+    act(() => wa.BackButton.click());
+    await userEvent.click(await screen.findByRole('button', { name: 'Перекрутить' }));
+    await reopen();
+    expect(screen.getByTestId('foil')).toBeInTheDocument();
+    expect(screen.getByText('Сотри, чтобы открыть')).toBeInTheDocument();
   });
 
   it('offers a retry when opening fails, and the retry calls revealDiscount again', async () => {
