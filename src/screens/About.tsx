@@ -6,7 +6,7 @@ const PATH = [
   { years: '2017–2021', title: 'Съёмки и показы', text: 'Профессиональные съёмки и показы' },
   { years: '2019', title: 'Преподавание', text: 'Преподавала фотопозирование и стиль' },
   { years: '2020', title: 'Стилист', text: 'Начала работать стилистом с клиентами' },
-  { years: '2026', title: '500 клиентов', text: 'И каждый со своим стилем' },
+  { years: '2026', title: '500+ клиентов', text: 'И каждый со своим стилем' },
 ];
 
 export default function About() {
@@ -20,16 +20,19 @@ export default function About() {
         <img src={img('kris.webp')} alt="Крис, стилист" className="cover" style={{ objectPosition: '50% 25%' }} />
       </div>
       <p style={{ marginTop: 24, fontSize: 16, lineHeight: 1.55, color: '#3D2A2F' }}>
-        Стилист с 2020 года. Помогаю собрать гардероб, в котором тебе красиво и легко каждый день.
+        Практикующий стилист с 2020 года. Помогаю раскрыть потенциал Ваших вещей на максимум. Считаю, что гардероб должен работать на Вас, а не Вы на него.
+      </p>
+      <p style={{ marginTop: 12, fontSize: 16, lineHeight: 1.55, color: '#3D2A2F' }}>
+        Отражаю Ваш стиль с точки зрения психологии.
       </p>
       <div style={{ marginTop: 28, display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', borderTop: '1px solid var(--ink)', borderBottom: '1px solid var(--line)' }}>
         <div style={{ padding: '18px 0', display: 'flex', flexDirection: 'column', gap: 4, borderRight: '1px solid var(--line)' }}>
-          <span className="serif accent" style={{ fontSize: 34, lineHeight: 1 }}>500</span>
+          <span className="serif accent" style={{ fontSize: 34, lineHeight: 1 }}>500+</span>
           <span className="row__sub">клиентов</span>
         </div>
         <div style={{ padding: '18px 0 18px 20px', display: 'flex', flexDirection: 'column', gap: 4 }}>
-          <span className="serif accent" style={{ fontSize: 34, lineHeight: 1 }}>2014</span>
-          <span className="row__sub">в мире моды</span>
+          <span className="serif accent" style={{ fontSize: 34, lineHeight: 1 }}>с 2014</span>
+          <span className="row__sub">года в мире моды</span>
         </div>
       </div>
       <h2 className="serif" style={{ marginTop: 36, fontSize: 24 }}>Мой путь</h2>

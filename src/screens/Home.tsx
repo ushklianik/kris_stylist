@@ -29,11 +29,11 @@ export default function Home() {
             <SantaHat style={{ position: 'absolute', top: -70, right: -44, transform: 'rotate(20deg)', pointerEvents: 'none' }} />
           )}
         </div>
-        <h1 className="h1" style={{ marginTop: 32, fontSize: 38, lineHeight: 1.1 }}>
-          Найди<br />свой стиль
+        <h1 className="h1" style={{ marginTop: 32, fontSize: 30, lineHeight: 1.2 }}>
+          Найди свой стиль<br />с точки зрения<br />психологии
         </h1>
-        <p style={{ marginTop: 14, maxWidth: 300, fontSize: 15, lineHeight: 1.5, color: 'var(--body)' }}>
-          Помогаю найти стиль, в котором тебе красиво и легко.
+        <p style={{ marginTop: 14, maxWidth: 320, fontSize: 15, lineHeight: 1.5, color: 'var(--body)' }}>
+          Помогаю найти персональный стиль, который про тебя, опираясь на внутренний мир, используя современные подходы.
         </p>
       </div>
 

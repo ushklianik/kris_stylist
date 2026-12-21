@@ -29,7 +29,7 @@ export const LOOKS = [
   { id: 'look-23', kind: 'cringe', name: 'Алая премьера' },
   { id: 'look-24', kind: 'cringe', name: 'Бордо урожая 2027' },
   { id: 'look-25', kind: 'stylish', name: 'Чайка в жемчугах' },
-  { id: 'look-26', kind: 'stylish', name: 'Именинница из бухгалтерии' },
+  { id: 'look-26', kind: 'stylish', name: 'Бухгалтерия на корпоративе' },
   { id: 'look-27', kind: 'stylish', name: 'Подарок, который забыли распаковать' },
 ];
 

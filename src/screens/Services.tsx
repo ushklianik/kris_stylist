@@ -24,7 +24,7 @@ export default function Services() {
           <span className="row__main" style={{ gap: 6 }}>
             <span className="row__title" style={{ lineHeight: 1.2 }}>Ревизия гардероба</span>
             <span className="steps__text">Разбираем твои вещи и собираем из них новый стиль</span>
-            <span style={tag}>Standard · Premium</span>
+            <span style={tag}>Standard | Premium</span>
           </span>
           <ArrowRight />
         </button>
@@ -32,8 +32,8 @@ export default function Services() {
           <img src={img('services/capsule.webp')} alt="" style={thumb} />
           <span className="row__main" style={{ gap: 6 }}>
             <span className="row__title" style={{ lineHeight: 1.2 }}>Капсульный гардероб</span>
-            <span className="steps__text">Гардероб с нуля, где все вещи сочетаются между собой</span>
-            <span style={tag}>С нуля</span>
+            <span className="steps__text">Подбор гардеробной капсулы, где все вещи сочетаются друг с другом и собираются гармоничные образы</span>
+            <span style={tag}>Онлайн-шопинг</span>
           </span>
           <ArrowRight />
         </button>
@@ -41,20 +41,20 @@ export default function Services() {
 
       <div className="section-head" style={{ marginTop: 40 }}>
         <h2>Офлайн</h2>
-        <span>Минск · Гомель</span>
+        <span>Минск | Гомель</span>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column' }}>
-        <button type="button" className="row" style={{ minHeight: 72 }} onClick={() => push('svc-offline')}>
+        <button type="button" className="row" style={{ minHeight: 72, padding: '14px 0' }} onClick={() => push('svc-offline')}>
           <span className="row__main">
             <span className="row__title">Разбор гардероба</span>
-            <span className="steps__text">Разбираем вещи вместе, вживую</span>
+            <span className="steps__text">Личная встреча, разбираем все вещи с Вами вместе</span>
           </span>
           <ArrowRight />
         </button>
-        <button type="button" className="row" style={{ minHeight: 72 }} onClick={() => push('svc-offline')}>
+        <button type="button" className="row" style={{ minHeight: 72, padding: '14px 0' }} onClick={() => push('svc-offline')}>
           <span className="row__main">
             <span className="row__title">Шопинг</span>
-            <span className="steps__text">Идём по магазинам вместе</span>
+            <span className="steps__text">Личная встреча, я сопровождаю Вас по магазинам, заранее сделав самостоятельный прешопинг</span>
           </span>
           <ArrowRight />
         </button>

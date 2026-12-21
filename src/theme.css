@@ -77,6 +77,7 @@ h1, h2, p { margin: 0; }
   color: var(--ink); text-align: left; cursor: pointer;
 }
 .row:active { background: #efe7dc; }
+.row > svg { flex-shrink: 0; }
 .row__main { flex-grow: 1; display: flex; flex-direction: column; gap: 3px; }
 .row__title { font-family: Prata, serif; font-size: 20px; }
 .row__sub { font-size: 13px; color: var(--muted); }
