@@ -28,7 +28,7 @@ export const LOOKS = [
   { id: 'look-22', kind: 'cringe', name: 'Рождественский смокинг' },
   { id: 'look-23', kind: 'cringe', name: 'Алая премьера' },
   { id: 'look-24', kind: 'cringe', name: 'Бордо урожая 2027' },
-  { id: 'look-25', kind: 'stylish', name: 'Свидетельница, которая затмила невесту' },
+  { id: 'look-25', kind: 'stylish', name: 'Такси на платном ожидании, а я ещё фоткаюсь' },
   { id: 'look-26', kind: 'stylish', name: 'Бухгалтерия на корпоративе' },
   { id: 'look-27', kind: 'stylish', name: 'Подарок, который забыли распаковать' },
 ];
