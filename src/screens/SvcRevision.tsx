@@ -57,7 +57,7 @@ export default function SvcRevision() {
 
       <div style={{ marginTop: 20, display: 'flex', flexDirection: 'column', gap: 10 }}>
         <div className="note-row"><Clock /><span>Презентация будет готова за <b>{isPrem ? '2–3 дня' : '1–2 дня'}</b></span></div>
-        {isPrem && <div className="note-row"><Plus /><span>По желанию: подбор артикулов (+50 руб.)</span></div>}
+        {isPrem && <div className="note-row"><Plus /><span>По желанию: подбор артикулов за доплату</span></div>}
       </div>
       <Spacer min={24} />
       <Cta>Записаться на {tierName}</Cta>
