@@ -23,7 +23,7 @@ export default function Services() {
           <img src={img('services/revision-premium.webp')} alt="" style={thumb} />
           <span className="row__main" style={{ gap: 6 }}>
             <span className="row__title" style={{ lineHeight: 1.2 }}>Ревизия гардероба</span>
-            <span className="steps__text">Разбираем твои вещи и собираем из них новый стиль</span>
+            <span className="steps__text">Разбираем Ваши вещи и собираем из них новый стиль</span>
             <span style={tag}>Standard | Premium</span>
           </span>
           <ArrowRight />
@@ -66,7 +66,7 @@ export default function Services() {
       </button>
 
       <Spacer min={28} />
-      <p style={{ margin: '0 0 14px', textAlign: 'center', fontSize: 14, color: 'var(--body)' }}>Не знаешь, что выбрать? Напиши, подскажу.</p>
+      <p style={{ margin: '0 0 14px', textAlign: 'center', fontSize: 14, color: 'var(--body)' }}>Не знаете, что выбрать? Напишите, подскажу.</p>
       <WriteKris />
     </Page>
   );

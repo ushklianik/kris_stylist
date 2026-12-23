@@ -38,16 +38,16 @@ describe('gift', () => {
     const store = makeStore();
     await openGift(store);
     expect(await screen.findByText('KRIS-7F3A')).toBeInTheDocument();
-    expect(screen.getByText('Твой код · @anya')).toBeInTheDocument();
+    expect(screen.getByText('Ваш код · @anya')).toBeInTheDocument();
     expect(screen.getByText('−10%')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Написать Крис/ })).toBeInTheDocument();
-    expect(screen.getByText('Код привязан к твоему аккаунту')).toBeInTheDocument();
+    expect(screen.getByText('Код привязан к Вашему аккаунту')).toBeInTheDocument();
     expect(store.revealDiscount).toHaveBeenCalledTimes(1);
   });
 
   it('uses first_name when there is no username', async () => {
     await openGift(makeStore(), { id: 5, first_name: 'Оля' });
-    expect(await screen.findByText('Твой код · Оля')).toBeInTheDocument();
+    expect(await screen.findByText('Ваш код · Оля')).toBeInTheDocument();
   });
 
   it('shows the foil on the first reveal', async () => {
@@ -75,7 +75,7 @@ describe('gift', () => {
     await reopen();
     screen.getByTestId('foil').focus();
     await userEvent.keyboard('{Enter}');
-    expect(await screen.findByText('Твой подарок')).toBeInTheDocument();
+    expect(await screen.findByText('Ваш подарок')).toBeInTheDocument();
 
     act(() => wa.BackButton.click());
     await reopen();
@@ -85,7 +85,7 @@ describe('gift', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Перекрутить' }));
     await reopen();
     expect(screen.getByTestId('foil')).toBeInTheDocument();
-    expect(screen.getByText('Сотри, чтобы открыть')).toBeInTheDocument();
+    expect(screen.getByText('Сотрите, чтобы открыть')).toBeInTheDocument();
   });
 
   it('offers a retry when opening fails, and the retry calls revealDiscount again', async () => {
@@ -100,7 +100,7 @@ describe('gift', () => {
   it('tells the user the promo has ended', async () => {
     const revealDiscount = vi.fn().mockRejectedValue(new StoreError('PROMO_ENDED'));
     await openGift(makeStore({ revealDiscount }));
-    expect(await screen.findByText('Акция завершилась 31 января. Напиши Крис — что-нибудь придумаем')).toBeInTheDocument();
+    expect(await screen.findByText('Акция завершилась 31 января. Напишите Крис — что-нибудь придумаем')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Написать Крис/ })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Попробовать ещё раз' })).not.toBeInTheDocument();
   });

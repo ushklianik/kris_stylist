@@ -31,7 +31,7 @@ describe('roulette flow', () => {
     render(<App />);
     await userEvent.click(await screen.findByRole('button', { name: 'Крутить' }));
     await waitFor(() => expect(currentScreen()).toBe('result'));
-    expect(screen.getByText('Твой образ на Новый год')).toBeInTheDocument();
+    expect(screen.getByText('Ваш образ на Новый год')).toBeInTheDocument();
     expect(screen.getByText('@anya · Рулетка образа Крис')).toBeInTheDocument();
     expect(store.saveResult).toHaveBeenCalledTimes(1);
   });
@@ -53,7 +53,7 @@ describe('roulette flow', () => {
     __setStore(makeStore({ saveResult }));
     render(<App />);
     await userEvent.click(await screen.findByRole('button', { name: 'Крутить' }));
-    expect(await screen.findByText('Не получилось сохранить, попробуй ещё раз')).toBeInTheDocument();
+    expect(await screen.findByText('Не получилось сохранить, попробуйте ещё раз')).toBeInTheDocument();
     expect(currentScreen()).toBe('result');
     expect(screen.getByRole('button', { name: /Подарок от Крис/ })).toBeDisabled();
     await userEvent.click(screen.getByRole('button', { name: 'Повторить' }));

@@ -27,7 +27,7 @@ describe('navigation and Kris pages', () => {
   it('shows "open in Telegram" outside Telegram', () => {
     installFakeTelegram({ initData: '' });
     render(<App />);
-    expect(screen.getByText(/Открой эту страницу в Telegram/)).toBeInTheDocument();
+    expect(screen.getByText(/Откройте эту страницу в Telegram/)).toBeInTheDocument();
     expect(screen.getByText(/@kris_stylist_bot/)).toBeInTheDocument();
   });
 

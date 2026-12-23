@@ -28,7 +28,7 @@ export default function Result() {
   if (!result) return <Page name="result" className="page--dark">{null}</Page>;
   return (
     <Page name="result" className="page--dark">
-      <div className="kicker" style={{ paddingTop: 8 }}>Твой образ на Новый год</div>
+      <div className="kicker" style={{ paddingTop: 8 }}>Ваш образ на Новый год</div>
       <div className="result-photo ph rise">
         <img src={lookPhoto(result.lookId)} alt={result.name} />
         <div style={{ position: 'absolute', right: 14, top: 14 }}><WhiteTree /></div>
@@ -41,7 +41,7 @@ export default function Result() {
       )}
       {error === 'save' && (
         <div className="alert" role="alert">
-          <span>Не получилось сохранить, попробуй ещё раз</span>
+          <span>Не получилось сохранить, попробуйте ещё раз</span>
           <button type="button" onClick={retry}>Повторить</button>
         </div>
       )}

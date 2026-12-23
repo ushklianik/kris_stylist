@@ -98,7 +98,7 @@ export default function ScratchCard({
           className={'scratch__foil' + (painted ? ' scratch__foil--painted' : '') + (state === 'fading' ? ' scratch__foil--fading' : '')}
           role="button"
           tabIndex={0}
-          aria-label="Сотри фольгу, чтобы открыть подарок"
+          aria-label="Сотрите фольгу, чтобы открыть подарок"
           onPointerDown={(e) => {
             e.currentTarget.setPointerCapture?.(e.pointerId);
             last.current = null;

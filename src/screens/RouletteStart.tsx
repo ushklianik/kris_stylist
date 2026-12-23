@@ -23,7 +23,7 @@ export default function RouletteStart() {
         Рулетка<br />образа
       </h1>
       <p style={{ margin: '16px 12px 0', fontSize: 15, lineHeight: 1.55, color: '#E3C9CD', textAlign: 'center' }}>
-        Образы от Крис — от стильных до неожиданных. Крути и узнай, в чём встречать праздник.
+        Образы от Крис — от стильных до неожиданных. Крутите и узнайте, в чём встречать праздник.
       </p>
       <Spacer min={24} />
       <button type="button" className="btn-light" disabled={!ready} onClick={spin}>

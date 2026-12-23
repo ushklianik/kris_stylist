@@ -97,14 +97,14 @@ export default function Gift() {
 
         {state.kind === 'ended' && (
           <>
-            <p className="sheet__text">Акция завершилась 31 января. Напиши Крис — что-нибудь придумаем</p>
+            <p className="sheet__text">Акция завершилась 31 января. Напишите Крис — что-нибудь придумаем</p>
             <WriteKrisDark style={{ marginTop: 24 }} />
           </>
         )}
 
         {state.kind === 'ready' && (
           <>
-            <h2 className="sheet__title">{scratched ? 'Твой подарок' : 'Сотри, чтобы открыть'}</h2>
+            <h2 className="sheet__title">{scratched ? 'Ваш подарок' : 'Сотрите, чтобы открыть'}</h2>
             <ScratchCard covered={!scratched} onRevealed={onRevealed}>
               <div className="prize">
                 <div className="prize__value">{`−${state.promo.percent}%`}</div>
@@ -113,7 +113,7 @@ export default function Gift() {
             </ScratchCard>
             <div className="code-row">
               <span className="code-row__col">
-                <span className="code-row__label">{user ? `Твой код · ${displayName(user)}` : 'Твой код'}</span>
+                <span className="code-row__label">{user ? `Ваш код · ${displayName(user)}` : 'Ваш код'}</span>
                 <span className="code-row__code">{state.promo.code}</span>
               </span>
               <span className="code-row__col code-row__col--end">
@@ -122,7 +122,7 @@ export default function Gift() {
               </span>
             </div>
             <WriteKrisDark style={{ marginTop: 20 }} />
-            <div className="sheet__foot">Код привязан к твоему аккаунту</div>
+            <div className="sheet__foot">Код привязан к Вашему аккаунту</div>
           </>
         )}
       </section>

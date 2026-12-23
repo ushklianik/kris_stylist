@@ -9,6 +9,8 @@ const PATH = [
   { years: '2026', title: '500+ клиентов', text: 'И каждый со своим стилем' },
 ];
 
+const TEACHERS = ['Евгения Постникова', 'Елена Секач', 'Ольга Соколенко', 'Татьяна Тимофеева', 'Марианна Елисеева', 'Александр Рогов'];
+
 export default function About() {
   const { push } = useNav();
   return (
@@ -47,6 +49,15 @@ export default function About() {
           </li>
         ))}
       </ol>
+      <h2 className="serif" style={{ marginTop: 36, fontSize: 24 }}>Мои учителя</h2>
+      <p className="steps__text" style={{ marginTop: 10 }}>
+        Прошла курсы ведущих стилистов, изучала в том числе психологию стиля.
+      </p>
+      <ul style={{ margin: '10px 0 0', padding: 0, listStyle: 'none' }}>
+        {TEACHERS.map((t) => (
+          <li key={t} style={{ padding: '12px 0', borderBottom: '1px solid var(--line)', fontSize: 15, fontWeight: 600 }}>{t}</li>
+        ))}
+      </ul>
       <Spacer min={28} />
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         <button type="button" className="ghost" onClick={() => push('services')}>Мои услуги</button>

@@ -71,7 +71,7 @@ export default function Spin() {
       </div>
       <div className="kicker" style={{ marginTop: 8 }}>Секунду</div>
       <h1 className="serif" style={{ marginTop: 12, fontSize: 32, lineHeight: 1.15, textAlign: 'center' }}>
-        Подбираем<br />твой образ
+        Подбираем<br />Ваш образ
       </h1>
       <div style={{ marginTop: 40, display: 'flex', flexDirection: 'column', alignItems: 'center', marginInline: -24 }}>
         <div style={{ width: 1, height: 28, background: 'var(--ivory)' }} />
