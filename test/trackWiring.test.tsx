@@ -86,13 +86,11 @@ describe('event wiring', () => {
     expect(track).toHaveBeenCalledWith('roulette-open');
   });
 
-  it('spin and story share', async () => {
+  it('spin', async () => {
     installFakeTelegram({ start_param: 'roulette' });
     render(<App />);
     await userEvent.click(await screen.findByRole('button', { name: 'Крутить' }));
     await waitFor(() => expect(document.querySelector('[data-screen]')?.getAttribute('data-screen')).toBe('result'));
     expect(calls().filter((c) => c === 'spin')).toHaveLength(1);
-    await userEvent.click(screen.getByRole('button', { name: 'В сторис' }));
-    expect(track).toHaveBeenCalledWith('story-share');
   });
 });

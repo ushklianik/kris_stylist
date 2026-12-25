@@ -3,8 +3,7 @@ import { Page, Spacer } from '../components/ui';
 import { useNav } from '../nav';
 import WhiteTree from '../roulette/WhiteTree';
 import { lookPhoto, useRoulette } from '../roulette/useRoulette';
-import { canShareToStory, currentUser, shareLookToStory } from '../tg/telegram';
-import { track } from '../analytics/track';
+import { currentUser } from '../tg/telegram';
 import { displayName } from '../../tgcloud/lib/display.js';
 
 const GiftIcon = () => (
@@ -16,15 +15,10 @@ const GiftIcon = () => (
   </svg>
 );
 
-export const storyPhoto = (id: string) => new URL(import.meta.env.BASE_URL + `looks/story/${id}.jpg`, location.href).href;
-export const storyText = (name: string) =>
-  `Мой образ на Новый год — «${name}». Крути свой: t.me/kris_stylist_bot?startapp=roulette`;
-
 export default function Result() {
   const { push } = useNav();
   const { result, saved, error, spin, retry } = useRoulette();
   const user = currentUser();
-  const story = canShareToStory();
   if (!result) return <Page name="result" className="page--dark">{null}</Page>;
   return (
     <Page name="result" className="page--dark">
@@ -48,22 +42,15 @@ export default function Result() {
       <button type="button" className="gift-row" style={{ marginTop: 24 }} disabled={!saved} onClick={() => push('gift')}>
         <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <GiftIcon />
-          <span>Подарок от Крис</span>
+          <span className="gift-row__text">
+            <span>Подарок от Крис</span>
+            <span className="gift-row__hint">Скидка за сторис с отметкой</span>
+          </span>
         </span>
         <ArrowRight />
       </button>
       <Spacer min={20} />
-      <div style={{ display: 'grid', gridTemplateColumns: story ? 'repeat(2, minmax(0, 1fr))' : '1fr', gap: 10 }}>
-        <button type="button" className="btn-line btn-sm" onClick={spin}>Перекрутить</button>
-        {story && (
-          <button type="button" className="btn-light btn-sm" onClick={() => {
-              track('story-share');
-              shareLookToStory(storyPhoto(result.lookId), storyText(result.name));
-            }}>
-            В сторис
-          </button>
-        )}
-      </div>
+      <button type="button" className="btn-line btn-sm" onClick={spin}>Перекрутить</button>
       <div style={{ marginTop: 12, textAlign: 'center', fontSize: 12, color: '#C9A9AE' }}>Сохраняется только последний результат</div>
     </Page>
   );

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cloudGet, cloudSet, currentUser, getWebApp, openKrisChat, startParam, canShareToStory } from '../src/tg/telegram';
+import { cloudGet, cloudSet, currentUser, getWebApp, openKrisChat, startParam } from '../src/tg/telegram';
 import { fakeCloudStorage, installFakeTelegram } from './tgFake';
 
 describe('telegram bridge', () => {
@@ -48,12 +48,5 @@ describe('telegram bridge', () => {
     const wa = installFakeTelegram();
     openKrisChat();
     expect(wa.openTelegramLink).toHaveBeenCalledWith('https://t.me/kristina_shklianik');
-  });
-
-  it('allows story sharing only from 7.8', () => {
-    installFakeTelegram({ version: '7.7' });
-    expect(canShareToStory()).toBe(false);
-    installFakeTelegram({ version: '7.8' });
-    expect(canShareToStory()).toBe(true);
   });
 });

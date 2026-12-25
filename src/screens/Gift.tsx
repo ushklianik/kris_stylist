@@ -15,6 +15,22 @@ type State =
   | { kind: 'ended' }
   | { kind: 'error' };
 
+/** Kris's Instagram handle, tap to copy. */
+const KRIS_INSTAGRAM = '@kristina_shklianik';
+
+function KrisHandle() {
+  const [copied, setCopied] = useState(false);
+  const copy = () => {
+    navigator.clipboard?.writeText(KRIS_INSTAGRAM).then(() => setCopied(true), () => {});
+  };
+  return (
+    <>
+      <button type="button" className="terms__handle" onClick={copy}>{KRIS_INSTAGRAM}</button>
+      {copied && <span role="status"> · скопировано</span>}
+    </>
+  );
+}
+
 const WriteKrisDark = ({ style }: { style?: React.CSSProperties }) => (
   <button
     type="button"
@@ -121,8 +137,16 @@ export default function Gift() {
                 <span className="code-row__until">{`до ${dayMonth(state.promo.validUntil)}`}</span>
               </span>
             </div>
-            <WriteKrisDark style={{ marginTop: 20 }} />
-            <div className="sheet__foot">Код привязан к Вашему аккаунту</div>
+            <div className="terms">
+              <div className="terms__title">Как получить скидку</div>
+              <ol className="terms__list">
+                <li>Сделайте скрин своего образа</li>
+                <li>Выложите в сторис Инстаграма и отметьте <KrisHandle /></li>
+                <li>{`Пришлите Крис код до ${dayMonth(state.promo.validUntil)}`}</li>
+              </ol>
+            </div>
+            <WriteKrisDark style={{ marginTop: 16 }} />
+            <div className="sheet__foot">Один раз, на любую услугу</div>
           </>
         )}
       </section>

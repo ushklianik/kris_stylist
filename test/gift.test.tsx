@@ -41,7 +41,8 @@ describe('gift', () => {
     expect(screen.getByText('Ваш код · @anya')).toBeInTheDocument();
     expect(screen.getByText('−10%')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Написать Крис/ })).toBeInTheDocument();
-    expect(screen.getByText('Код привязан к Вашему аккаунту')).toBeInTheDocument();
+    expect(screen.getByText('Как получить скидку')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '@kristina_shklianik' })).toBeInTheDocument();
     expect(store.revealDiscount).toHaveBeenCalledTimes(1);
   });
 

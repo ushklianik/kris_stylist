@@ -17,7 +17,6 @@ export interface WebApp {
   setBottomBarColor?(c: string): void;
   openTelegramLink(url: string): void;
   openLink?(url: string): void;
-  shareToStory?(mediaUrl: string, params?: { text?: string; widget_link?: { url: string; name?: string } }): void;
   BackButton: { show(): void; hide(): void; onClick(cb: () => void): void; offClick(cb: () => void): void };
   CloudStorage?: {
     getItem(key: string, cb: StorageCb): void;
@@ -105,16 +104,6 @@ export function openExternal(url: string): void {
   const wa = getWebApp();
   if (wa?.openLink) wa.openLink(url);
   else window.open(url, '_blank', 'noopener');
-}
-
-export function canShareToStory(): boolean {
-  const wa = getWebApp();
-  return !!wa && wa.isVersionAtLeast('7.8') && typeof wa.shareToStory === 'function';
-}
-
-export function shareLookToStory(photoUrl: string, text: string): void {
-  // Docs: text is limited to 200 chars for non-Premium users.
-  getWebApp()?.shareToStory?.(photoUrl, { text: text.slice(0, 200) });
 }
 
 /** Header, background and bottom bar colour. */

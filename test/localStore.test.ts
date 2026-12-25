@@ -61,7 +61,7 @@ describe('localStore', () => {
     expect((await store.getMe()).promo).toEqual(p1);
   });
 
-  it('after the promo ends: new users get PROMO_ENDED, existing promo is still returned', async () => {
+  it('after the promo ends: everyone gets PROMO_ENDED, even with a saved promo', async () => {
     const { store, cs } = setup(FEB);
     await store.saveResult('look-03');
     expect(await code(store.revealDiscount())).toBe('PROMO_ENDED');
@@ -69,6 +69,6 @@ describe('localStore', () => {
     const early = createLocalStore(user, DEC);
     await early.revealDiscount();
     expect(cs.data.has('promo')).toBe(true);
-    expect((await store.revealDiscount()).code).toBe(codeFor(777));
+    expect(await code(store.revealDiscount())).toBe('PROMO_ENDED');
   });
 });

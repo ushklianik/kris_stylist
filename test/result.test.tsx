@@ -91,25 +91,6 @@ describe('roulette flow', () => {
     expect(vi.mocked(store.saveResult).mock.calls[0][0]).not.toBe('look-05');
   });
 
-  it('story button is shown only when the client supports it', async () => {
-    const wa = installFakeTelegram({ start_param: 'roulette', version: '7.8' });
-    __setStore(makeStore({}, 'look-07'));
-    render(<App />);
-    await userEvent.click(await screen.findByRole('button', { name: 'В сторис' }));
-    expect(wa.shareToStory).toHaveBeenCalledTimes(1);
-    const [url, params] = wa.shareToStory.mock.calls[0];
-    expect(url).toMatch(/^http.*\/looks\/story\/look-07\.jpg$/);
-    expect(params.text).toContain('t.me/kris_stylist_bot?startapp=roulette');
-  });
-
-  it('hides the story button on old clients', async () => {
-    installFakeTelegram({ start_param: 'roulette', version: '7.7' });
-    __setStore(makeStore({}, 'look-07'));
-    render(<App />);
-    await screen.findByRole('button', { name: 'Перекрутить' });
-    expect(screen.queryByRole('button', { name: 'В сторис' })).toBeNull();
-  });
-
   it('gift card opens the gift screen', async () => {
     installFakeTelegram({ start_param: 'roulette' });
     __setStore(makeStore({}, 'look-07'));

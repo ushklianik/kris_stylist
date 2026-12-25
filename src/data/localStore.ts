@@ -46,8 +46,8 @@ export function createLocalStore(user: TgUser, now: () => Date = () => new Date(
     async revealDiscount() {
       const [r, existing] = await Promise.all([read<SavedResult>('result'), read<SavedPromo>('promo')]);
       if (!toResult(r)) throw new StoreError('NO_RESULT');
-      if (existing) return toPromo(existing);
       if (!isPromoActive(now())) throw new StoreError('PROMO_ENDED');
+      if (existing) return toPromo(existing);
       const promo: SavedPromo = { code: codeFor(user.id), lookId: r!.lookId, createdAt: unix() };
       await cloudSet('promo', JSON.stringify(promo));
       return toPromo(promo);
